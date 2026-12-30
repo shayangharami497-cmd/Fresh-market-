@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Fish Market</string>
+    <string name="auth_headline">Fresh groceries,\ntogether.</string>
+    <string name="auth_subtitle">Share real-time shopping lists with your family and turn what is in your basket into dinner.</string>
+    <string name="auth_sign_in_button">Sign in with Google</string>
+    <string name="auth_feature_sync">Live family sync</string>
+    <string name="auth_feature_recipes">Chef recipe ideas</string>
+    <string name="auth_feature_aisles">Smart market aisles</string>
+    <string name="nav_list">List</string>
+    <string name="nav_recipes">Recipes</string>
+    <string name="nav_family">Family</string>
+    <string name="action_add_item">Add Item</string>
+    <string name="action_suggest_recipes">Suggest Recipes</string>
+    <string name="action_save_recipe">Save to Family</string>
+    <string name="action_add_missing">Add Missing</string>
+    <string name="action_clear_checked">Clear Checked</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_copy_code">Copy Code</string>
+    <string name="action_share_code">Share Invite</string>
+    <string name="action_join_family">Join Family</string>
+    <string name="action_create_family">New Household</string>
+    <string name="empty_list_title">Your market basket is empty</string>
+    <string name="empty_list_subtitle">Tap Add Item or pick a quick coastal staple to start syncing with your family.</string>
+    <string name="empty_recipes_title">Ready to cook?</string>
+    <string name="empty_recipes_subtitle">Generate custom recipe ideas based on the groceries currently on your family list.</string>
+    <string name="cd_app_logo">Fish Market logo</string>
+    <string name="cd_auth_hero">Fresh wild salmon, lemons, dill, tomatoes, and sourdough bread on a linen table</string>
+    <string name="cd_market_banner">Coastal market basket with kale, lemons, cherry tomatoes, herbs, and oysters</string>
+    <string name="cd_recipe_hero">Pan-seared lemon herb fish fillet in a cast-iron skillet with cherry tomatoes</string>
+</resources>

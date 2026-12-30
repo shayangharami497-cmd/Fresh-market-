@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile storing display details and active family selection.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name shown inside joined families."
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional user email address (private to owner)."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL."
+        },
+        "activeFamilyId": {
+          "type": "string",
+          "description": "Optional ID of the currently selected family household."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Family": {
+      "title": "Family",
+      "description": "A shared household group that syncs grocery lists and saved recipes in real time.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Household name such as Harbor Kitchen or The Patel Family."
+        },
+        "inviteCode": {
+          "type": "string",
+          "description": "Immutable uppercase alphanumeric join code (6-12 chars)."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the household creator."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list (1-20) of Firebase Auth UIDs belonging to this family."
+        },
+        "memberNames": {
+          "type": "object",
+          "description": "Map from member UID to display name (max 20 entries)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["name", "inviteCode", "ownerId", "memberUids", "memberNames", "createdAt", "updatedAt"]
+    },
+    "FamilyInvite": {
+      "title": "FamilyInvite",
+      "description": "Non-listable exact-code lookup document enabling family members to join with an invite code.",
+      "type": "object",
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "description": "Target family document ID."
+        },
+        "familyName": {
+          "type": "string",
+          "description": "Display name of the target family."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the family owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["familyId", "familyName", "ownerId", "createdAt"]
+    },
+    "GroceryItem": {
+      "title": "GroceryItem",
+      "description": "A single grocery shopping list item synced across family members.",
+      "type": "object",
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "description": "Parent family document ID."
+        },
+        "listName": {
+          "type": "string",
+          "description": "Logical shopping list tab such as Weekly Market or Fish Counter."
+        },
+        "name": {
+          "type": "string",
+          "description": "Grocery item name."
+        },
+        "quantity": {
+          "type": "string",
+          "description": "Quantity and unit text such as 2 fillets or 1 bunch."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["SEAFOOD", "PRODUCE", "PANTRY", "DAIRY", "BAKERY", "SPICES", "OTHER"],
+          "description": "Market aisle category."
+        },
+        "checked": {
+          "type": "boolean",
+          "description": "Whether the item has been picked up."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional shopper note."
+        },
+        "addedByUid": {
+          "type": "string",
+          "description": "UID of the family member who added the item."
+        },
+        "addedByName": {
+          "type": "string",
+          "description": "Display name of the family member who added the item."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized bounded list of family member UIDs for flat list authorization."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "familyId",
+        "listName",
+        "name",
+        "quantity",
+        "category",
+        "checked",
+        "addedByUid",
+        "addedByName",
+        "memberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedRecipe": {
+      "title": "SavedRecipe",
+      "description": "An AI-suggested recipe saved to the family cookbook for real-time sharing.",
+      "type": "object",
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "description": "Parent family document ID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Recipe title."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short appetizing summary."
+        },
+        "prepTimeMinutes": {
+          "type": "integer",
+          "description": "Prep duration in minutes."
+        },
+        "cookTimeMinutes": {
+          "type": "integer",
+          "description": "Cook duration in minutes."
+        },
+        "servings": {
+          "type": "integer",
+          "description": "Estimated number of servings."
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["Easy", "Medium", "Chef"],
+          "description": "Recipe difficulty level."
+        },
+        "matchedIngredients": {
+          "type": "array",
+          "description": "Ingredients already on the family shopping list."
+        },
+        "missingIngredients": {
+          "type": "array",
+          "description": "Extra ingredients needed to cook the dish."
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "Full ingredient list with measurements."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Step-by-step cooking instructions."
+        },
+        "savedByUid": {
+          "type": "string",
+          "description": "UID of the family member who saved the recipe."
+        },
+        "savedByName": {
+          "type": "string",
+          "description": "Display name of the family member who saved the recipe."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized bounded list of family member UIDs for flat list authorization."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "familyId",
+        "title",
+        "summary",
+        "prepTimeMinutes",
+        "cookTimeMinutes",
+        "servings",
+        "difficulty",
+        "matchedIngredients",
+        "missingIngredients",
+        "ingredients",
+        "steps",
+        "savedByUid",
+        "savedByName",
+        "memberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles readable and writable only by the owning user."
+    },
+    "/families/{familyId}": {
+      "schema": { "$ref": "#/entities/Family" },
+      "description": "Shared family households accessible only to current members."
+    },
+    "/familyInvites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/FamilyInvite" },
+      "description": "Exact-code invite lookup documents (non-listable)."
+    },
+    "/families/{familyId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/GroceryItem" },
+      "description": "Real-time synced grocery items scoped to family members via denormalized memberUids."
+    },
+    "/families/{familyId}/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/SavedRecipe" },
+      "description": "Family-saved AI recipes scoped to family members via denormalized memberUids."
+    }
+  }
+}
